@@ -16,3 +16,14 @@ The table url's can be accessed with 3 parameters:
   * The options here are race, qualifying and practice results, starting grid, pit stop summary & fastest lap. 
 
 The url has the structure www.formula1.com/en/results.html/year/races/meetingKey/resultType.html
+
+These parameters are used to construct a list of urls. The issue here is that there are only a small proportion of the *year/meetingKey/resultType* combinations that actually lead to a 'useful' table, such as the combination **2006**/**790/bahrain**/**race-result**:
+> **Example:** https://www.formula1.com/en/results.html/2006/races/790/bahrain/race-result.html
+
+But if this changes to **2016**/**790/bahrain**/**race-result**, the website defaults to a list of winners for the 2016 season:
+> https://www.formula1.com/en/results.html/2016/races/790/bahrain/race-result.html
+
+A big improvement here would be to narrow down the list of urls to the ones that actually have the tables we wish to scrape. 
+To overcome this, I have a step in the code that grabs the headers of the table resulting from the url visited and compares them to what the headers of a 'useful' table are. If they are a match, the table is added to the data set, otherwise the next url is tested. 
+
+A dataset is created for each **resultType** due to the structural differences between the datasets. 
