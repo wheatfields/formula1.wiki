@@ -1,5 +1,3 @@
-# Overview
-
 There is a lot of information and data on the internet that can ideally be used to gain insights into the sport. 
 The aim of this project is to bring some of this information into one place for use in analytical projects. 
 
